@@ -3,17 +3,31 @@ title: Work With Me
 slug: work-with-me
 ---
 
-![](https://hello.arnebrasseur.net/uploads/avatar_hoc_hpf.png)
+<div style="display: flex; flex-direction: flex-row; gap: 2rem;">
+<img style="border-radius: 1em" width="250" alt="Arne at Heart of Clojure, holding a mic" src="https://hello.arnebrasseur.net/uploads/avatar_hoc_hpf.png">
+<div>
+<h2>Arne Brasseur</h2>
+<p><strong>Building a Winning Engineering Culture</strong></p>
+</div>
+</div>
 
 _I also have a more traditional [chronological CV](/cv20260915.pdf)._
 
 **I am passionate about delivering successful, delightful, digital products.** I
 have spent two decades working on, and thinking about, every part of the
-process. As a leader I focus on building a winning engineering culture. As a
-consultant I focus on communication and feedback channels, from customers, to
-business leaders, to the engineering org, and back. As an architect and engineer
-I focus on high leverage technology, keeping complexity low to keep velocity up.
+software delivery process. 
+
+As a _Leader_ I focus on building a winning engineering culture.  
+
+As an _Architect and Engineer_ I focus on high leverage technology, keeping
+complexity low to keep velocity up.
+
+As a _Consultant_ I focus on communication and feedback channels, from customers,
+to business leaders, to the engineering org, and back.
+
 **I know what it takes to ship — individually, in a team, and as a company.**
+
+## My Journey
 
 From a Computer Science student in the early nillies, to running a software
 agency in the 2020's, I have never stopped questioning where software delivery
@@ -21,9 +35,9 @@ goes wrong, and how to fix it. This lead me on a journey that started with the
 technical aspects — which I still think matter a great deal — but that
 increasingly lead me to examine the human aspects. Capturing requirements,
 organising the work, making sure business and engineering aren't talking past
-each other, making sure the engineering culture leads to thriving, resilient
-teams which actually ship, instead of overworked individuals prone to burnout
-and performative productivity posturing.
+each other. Building an engineering culture of thriving, resilient teams which
+actually ship, instead of overworked individuals prone to burnout and
+performative productivity posturing.
 
 I am looking for my next opportunity, a place where I have the agency to bring
 that experience to bear, and have a real impact. A place where I can spend the
@@ -45,9 +59,9 @@ I operate as a contractor, through my company [Magpie Solutions](https://magpie.
 
 ## Leadership Experience
 
-At its peak we had 7 engineers working at Gaiwan, engaged across a number of
-different client projects. I would generally be the account manager, architect,
-and lead engineer on these projects.
+At its peak we had 7 engineers working at Gaiwan, the consultancy I ran from
+2019 to 2026. We worked on multiple client projects at a time, and I would act
+as the account manager, architect, and lead engineer on these projects.
 
 Internally we fostered a culture of agency, belonging, and learning, with an
 emphasis on clear and proactive communication. This lead to a small team that
@@ -58,15 +72,17 @@ got increasingly involved with managing their team as well. The client felt
 unable to adequately steer engineering, and was frustrated with the results they
 were getting. They saw we ran a tight ship at Gaiwan, and asked me to apply
 those same recipes in their organisation. This lead me to transition into a Head
-of Engineering role.
+of Engineering role at the client.
 
-What I can do for you:
+_What this experience could mean for you:_
 
 - **Creating a Winning Engineering Culture** — We know what makes teams actually
   productive, and the research to back it up, but it goes against common
-  conceptions
-- **Developing Digital Strategy** — Your organisation has certain goals and
-  aspirations, but needs someone to help ground them and turn them into reality.
+  preconceptions. I strongly believe this is one of the highest leverage
+  activities I could be doing.
+- **Developing and Executing Digital Strategy** — Your organisation has certain
+  goals and aspirations, but needs someone to help ground them and turn them
+  into reality.
 - **Building Out a Tech Team** — There are few decisions more impactful than a
   hiring decision, but also few that are as hard to get right, since you need to
   assess someone's technical prowess, but also their personality, and how it
@@ -95,10 +111,12 @@ subject areas in particular stand out:
   administration, configuring and maintaining production systems, diagnosing
   issues. I know these systems and their tools inside and out.
 
-What I can do for you:
+_What this experience could mean for you:_
 
 - **Development Work** — Clojure or otherwise, open or closed source
 - **Architecture and Planning** — System design from the ground up
+- **Deploying, Hardening, Securing Systems** — I have been running systems in
+  production, individually, for my own company, and for clients.
 
 ## Non-Technical Experience
 
@@ -136,7 +154,7 @@ Above all I understand the importance of Free and Open Source in the modern
 software industry, its interpersonal dynamics, and how companies can
 symbiotically support and benefit from this rich commons.
 
-What I can do for you:
+_What this experience could mean for you:_
 
 - **Guidance around Open Sourcing** — Releasing open source software can be a
   powerful catalyst for a business, but there's more to it than just making the
@@ -162,7 +180,7 @@ espouse some notional values beyond capital accumulation.
 
 Does your organisation have a Arne-shaped hole that needs to be filled? Would
 you love a unique, driven, likeable, effective, educated, experienced individual
-on your time?
+on your team?
 
 **I'm always happy to chat, just [get in touch](/contact.html)** 
 
