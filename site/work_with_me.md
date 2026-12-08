@@ -3,13 +3,13 @@ title: Work With Me
 slug: work-with-me
 ---
 
-<div style="display: flex; flex-direction: flex-row; gap: 2rem;">
-<img style="border-radius: 1em" width="250" alt="Arne at Heart of Clojure, holding a mic" src="https://hello.arnebrasseur.net/uploads/avatar_hoc_hpf.png">
-<div>
-<h2>Arne Brasseur</h2>
-<p><strong>Building a Winning Engineering Culture</strong></p>
-</div>
-</div>
+<!-- <div style="display: flex; flex-direction: flex-row; gap: 1rem;"> -->
+<!-- <img style="border-radius: 1em; max-width: 20vw;" width="250" alt="Arne at Heart of Clojure, holding a mic" src="https://hello.arnebrasseur.net/uploads/avatar_hoc_hpf.png"> -->
+<!-- <div> -->
+<!-- <h2 style="margin-top: 0">Arne Brasseur</h2> -->
+<!-- <p><strong>Building a Winning Engineering Culture</strong></p> -->
+<!-- </div> -->
+<!-- </div> -->
 
 _I also have a more traditional [chronological CV](/cv20260915.pdf)._
 
@@ -116,7 +116,9 @@ _What this experience could mean for you:_
 - **Development Work** — Clojure or otherwise, open or closed source
 - **Architecture and Planning** — System design from the ground up
 - **Deploying, Hardening, Securing Systems** — I have been running systems in
-  production, individually, for my own company, and for clients.
+  production, individually, for my own company, and for clients. I've dealt with
+  everything from provisioning and deployment, to hardening, backups, and
+  observability.
 
 ## Non-Technical Experience
 

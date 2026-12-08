@@ -4,24 +4,32 @@
    [clojure.string :as str]
    [lambdaisland.ornament :as o]))
 
+(o/defprop --blue-black  "#010322")
 (o/defprop --mirage      "#0c182e")
 (o/defprop --arapawa     "#01095e")
 (o/defprop --navy        "#020e9a")
 (o/defprop --lavender    "#E6E8FF")
+(o/defprop --sunshine    "#f7ff62")
 (o/defprop --laser-lemon "#f3f976")
 (o/defprop --sandstorm   "#f5f7c8")
 (o/defprop --butter      "#ffffe8")
 
-(o/defprop --primary --arapawa)
+(o/defprop --primary --blue-black)
 (o/defprop --secondary --sandstorm)
 
-(o/defprop --base-line-height 1.5)
-(o/defprop --heading-line-height 1.15)
+(o/defprop --foreground-color --blue-black)
+(o/defprop --background-color --butter)
+
+(o/defprop --svg-color --foreground-color)
 
 (o/defprop --body-font "'Atkinson Hyperlegible Next',sans-serif" #_"'Source Serif 4', serif")
 (o/defprop --mono-font "'Atkinson Hyperlegible Mono',monospace")
 
-(o/defprop --heading-font "'Playfair', sans-serif")
+(o/defprop --heading-font --body-font #_"'Playfair', sans-serif")
+
+(o/defprop --base-line-height 1.5)
+(o/defprop --heading-line-height 1.15)
+(o/defprop --main-container-width "48em")
 
 (defn utopia-clamp
   "Fluid clamp() CSS value using the Utopia formula."
@@ -84,14 +92,15 @@
   [:.byline
    {:font-size --text-fluid-0}])
 
+
 (o/defrules spacing
   [:main {:width "100%"
-          :max-width "48em"
+          :max-width --main-container-width
           :margin    "0 auto"
           :padding-left --space-0
           :padding-right --space-0}]
   [:footer
-   [:>* {:max-width "48em"
+   [:>* {:max-width --main-container-width
          :margin    "0 auto"
          :padding-left --space-0
          :padding-right --space-0}]
@@ -101,7 +110,6 @@
   [:h2 {:margin-top --space-3 :margin-bottom --space-1}]
   [:h3 {:margin-top --space-2 :margin-bottom --space-0}]
   [:h4 {:margin-top --space-1 :margin-bottom --space-00}]
-  [:header {:margin-bottom --space-3}]
   [:p {:margin-bottom --space-1}]
   [:pre {:margin-bottom --space-1
          :padding --space-0}]
@@ -136,22 +144,22 @@
 
 (o/defrules colour
   [:body
-   {:background-color --sandstorm
-    :color            --arapawa}]
+   {:color            --foreground-color
+    :background-color --background-color}]
   [:a {:color --navy}]
-  [#{:a:focus :a:active} {:background-color --lavender}]
+  [#{:a:focus :a:active} {:background-color --laser-lemon}]
   [:footer
-   {:background-color --arapawa
-    :color            --sandstorm}
+   {:color            --background-color
+    :background-color --foreground-color
+    --svg-color --background-color}
+   
    [#{:a "a:visited" "a:active"} {:color --laser-lemon}]]
   [:pre
    {:color            "#222"
-    :background-color "#eee"
-    }]
+    :background-color "#eee"}]
   [:blockquote
    {:border-left      "3px solid var(--arapawa)"
-    :background-color --butter}]
-  )
+    :background-color --butter}])
 
 (o/defrules styles
   [:a {:text-decoration "underline dotted"}]
@@ -177,7 +185,66 @@
   [".visible-whitespace::before"
    {:content "attr(data-content)"}]
 
+  [:.socials {:display "flex" :gap --space-0 :line-height 2}
+   [:svg {:width "1em" :height "1em"}
+    [:path {:fill --svg-color}]]]
+  
+  [:body>header
+   {:background-color --sunshine
+    :border-bottom (str "1px solid "
+                        --foreground-color)}
+   [:section
+    {:max-width --main-container-width
+     :width "100%"
+     :margin "0 auto"
+     :padding --space-0
+     :display "flex"
+     :font-variant-caps "small-caps"
+     :justify-content "space-between"}]
+   
+   [:h1 {:font-size "1em"
+         :margin 0
+         :line-height --base-line-height}
+    [:a {:text-decoration "none"}]]
+   [:nav
+    {:display "flex"
+     :flex-direction "column"
+     :align-items "flex-end"
+     :gap --space-0}]
+
+   
+   [:a {:color --foreground-color
+        :text-decoration "underline"}]]
+
+  [:.post-index
+   {:display "flex"
+    :flex-direction "column"
+    :gap --space-1
+    :list-style "none"
+    :margin 0
+    :padding 0}
+   [:a {:display "flex"
+        :flex-direction "column"
+        :text-decoration "none"
+        :color --foreground-color}
+    [:time {:font-size "80%"}]
+    [:.title {:text-decoration "underline"}]]]
+  
   [:footer
-   [:h2 [:a {:text-decoration "none"}]]
+   [:h2 {:margin 0}
+    [:a {:text-decoration "none"}]]
    [:p {:font-style "italic"}]
+   [:.title {:display "flex"
+             :flex-direction "row"
+             :align-items "center"
+             :gap --space-1
+             :margin-bottom --space-1}]
+   [:.avatar {:flex 0
+              :border-radius "5%"
+              :border (str "2px solid " --secondary)
+              :width --space-6}]
+   [:section {:margin-bottom --space-1}]
+   [:nav
+    {:display "flex"
+     :flex-direction "column"}]
    ])
