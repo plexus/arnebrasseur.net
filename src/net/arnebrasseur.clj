@@ -132,7 +132,7 @@
        " — Technological Multi-Hyphenate")]
     [:meta {:charset "UTF-8"}]
     [:meta {:name "viewport" :content "width=device-width, initial-scale=1"}]
-    [:link {:rel "stylesheet" :href "/styles.css"}]
+    [:link {:rel "stylesheet" :href (str "/styles.css?" (System/currentTimeMillis))}]
     [:link {:rel "stylesheet" :href "assets/fonts/playfair/playfair.css"}]
     ;; [:link {:rel "stylesheet" :href "assets/fonts/sourceserif4/sourceserif4.css"}]
     [:link {:rel "stylesheet" :href "assets/fonts/atkinson/atkinson.css"}]]
