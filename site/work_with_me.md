@@ -11,7 +11,7 @@ slug: work-with-me
 <!-- </div> -->
 <!-- </div> -->
 
-_I also have a more traditional [chronological CV](/cv20260915.pdf)._
+_I also have a more traditional [chronological CV](/cv20261209.pdf)._
 
 **I am passionate about delivering successful, delightful, digital products.** I
 have spent two decades working on, and thinking about, every part of the
