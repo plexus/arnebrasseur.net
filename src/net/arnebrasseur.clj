@@ -143,7 +143,7 @@
    [:article
     [:header
      [:h1 title]
-     [:div.byline "Published " (iso-date date) " by " [:a {:href "/"} "Arne Brasseur"] ". " [:a {:href (str site-origin "/" slug ".html")} "(permalink)"]]]
+     [:div.byline (rfc-1123-date date) " by " [:a {:href "/"} "Arne Brasseur"] ". " [:a {:href (str site-origin "/" slug ".html")} "(permalink)"]]]
     [:<> content]]])
 
 (defn hiccup-heading? [e]
@@ -195,7 +195,7 @@
 (defn index [posts]
   [:<>
    (parse-markdown (slurp "site/index.md"))
-   [:h2 "Arne Brasseur's Blog"]
+   [:h2 "Blog Archive"]
    [:ul.post-index
     (for [{:keys [title draft slug date]} posts
           :when (not draft)]

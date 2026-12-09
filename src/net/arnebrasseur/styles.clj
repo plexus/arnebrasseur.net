@@ -8,6 +8,7 @@
 (o/defprop --mirage      "#0c182e")
 (o/defprop --arapawa     "#01095e")
 (o/defprop --navy        "#020e9a")
+(o/defprop --nightshade  "#787887")
 (o/defprop --lavender    "#E6E8FF")
 (o/defprop --sunshine    "#f7ff62")
 (o/defprop --laser-lemon "#f3f976")
@@ -21,6 +22,9 @@
 (o/defprop --background-color --butter)
 
 (o/defprop --svg-color --foreground-color)
+(o/defprop --link-color --navy)
+(o/defprop --link-active-color --arapawa)
+(o/defprop --highlight-color --sunshine)
 
 (o/defprop --body-font "'Atkinson Hyperlegible Next',sans-serif" #_"'Source Serif 4', serif")
 (o/defprop --mono-font "'Atkinson Hyperlegible Mono',monospace")
@@ -39,10 +43,8 @@
         slope       (/ (- max-size min-size)
                        (- max-width min-width))
         y-intercept (- min-size (* min-width slope))]
-    (str/replace
-     (format "clamp(%frem, %.6frem + %.6fvw, %frem)"
-             (double min-size) (double y-intercept) (double (* 100 slope)) (double max-size))
-     #"0+rem" "rem")))
+    (format "clamp(%.2frem, %.6frem + %.6fvw, %.2frem)"
+            (double min-size) (double y-intercept) (double (* 100 slope)) (double max-size))))
 
 (defmacro fluid-props []
   (let [min-vw 20
@@ -89,9 +91,7 @@
   [:h4   {:font-size --text-fluid-3}]
   [:h5   {:font-size --text-fluid-2}]
   [:body {:font-size --text-fluid-1}]
-  [:.byline
-   {:font-size --text-fluid-0}])
-
+  )
 
 (o/defrules spacing
   [:main {:width "100%"
@@ -125,6 +125,13 @@
    {:margin-bottom --space-1
     :padding-left --space-2}])
 
+(o/defrules blog
+  [:.byline
+   {:font-size --text-fluid-0
+    :padding-bottom --space-2
+    :margin-bottom --space-3
+    :border-bottom (str "2px solid " --nightshade #_--foreground-color)}])
+
 (o/defrules typograhpy
   [:body
    {:font-family --body-font
@@ -146,19 +153,21 @@
   [:body
    {:color            --foreground-color
     :background-color --background-color}]
-  [:a {:color --navy}]
-  [#{:a:focus :a:active} {:background-color --laser-lemon}]
+  [:a {:color --link-color}]
+  [#{:a:focus :a:active} {:color --link-active-color
+                          :background-color --highlight-color}]
   [:footer
    {:color            --background-color
     :background-color --foreground-color
-    --svg-color --background-color}
-   
-   [#{:a "a:visited" "a:active"} {:color --laser-lemon}]]
-  [:pre
-   {:color            "#222"
-    :background-color "#eee"}]
+    --svg-color --background-color
+    --link-color --sunshine
+    --link-active-color --navy
+    --highlight-color --butter}]
+  [:code {:background-color --lavender}]
+  [:pre {:background-color --lavender}
+   [:code {:background-color --lavender}]]
   [:blockquote
-   {:border-left      "3px solid var(--arapawa)"
+   {:border-left      (str "3px solid " --foreground-color)
     :background-color --butter}])
 
 (o/defrules styles
@@ -191,7 +200,7 @@
   
   [:body>header
    {:background-color --sunshine
-    :border-bottom (str "1px solid "
+    :border-bottom (str "2px solid "
                         --foreground-color)}
    [:section
     {:max-width --main-container-width
@@ -231,6 +240,8 @@
     [:.title {:text-decoration "underline"}]]]
   
   [:footer
+   {:border-top (str "4px solid " --highlight)
+    :padding-top --space-2}
    [:h2 {:margin 0}
     [:a {:text-decoration "none"}]]
    [:p {:font-style "italic"}]
