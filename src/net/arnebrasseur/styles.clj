@@ -240,7 +240,7 @@
     [:.title {:text-decoration "underline"}]]]
   
   [:footer
-   {:border-top (str "4px solid " --highlight)
+   {:border-top (str "4px solid " --highlight-color)
     :padding-top --space-2}
    [:h2 {:margin 0}
     [:a {:text-decoration "none"}]]

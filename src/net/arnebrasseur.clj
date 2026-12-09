@@ -122,29 +122,71 @@
        o))
    hiccup))
 
-(defn layout [{:keys [title]} & content]
-  [:html
-   [:head
-    [:title
-     (when title (str title " — "))
-     "Arne Brasseur"
-     (when-not title
-       " — Technological Multi-Hyphenate")]
-    [:meta {:charset "UTF-8"}]
-    [:meta {:name "viewport" :content "width=device-width, initial-scale=1"}]
-    [:link {:rel "stylesheet" :href (str "/styles.css?" (System/currentTimeMillis))}]
-    [:link {:rel "stylesheet" :href "assets/fonts/playfair/playfair.css"}]
-    ;; [:link {:rel "stylesheet" :href "assets/fonts/sourceserif4/sourceserif4.css"}]
-    [:link {:rel "stylesheet" :href "assets/fonts/atkinson/atkinson.css"}]]
-   (into [:body] content)])
+(defn hiccup->preview-string [o]
+  (let [s (str/trim
+           ((fn walk [o]
+              (cond
+                (string? o)
+                o
+                (vector? o)
+                (if (#{::hiccup/unsafe-html :img :svg} (first o))
+                  ""
+                  (str/join " " (filter string? (map walk o))))
+                (sequential? o)
+                (str/join " " (filter string? (map walk o)))
+                :else
+                (do
+                  (prn o)
+                  "")))
+            o))]
+    (subs s 0 (min (count s) 800))))
 
-(defn blog-post [{:keys [title date slug content]}]
-  [:<>
+(def avatar "https://hello.arnebrasseur.net/uploads/avatar_hoc_hpf.png")
+(def avatar-alt "Arne holding a microphone at Heart of Clojure 2024")
+(def site-name "Arne Brasseur")
+
+(defn layout [{:keys [title preview]} & content]
+  (let [preview (or preview (hiccup->preview-string content))
+        title (str (when title (str title " — "))
+                   site-name
+                   (when-not title " — Technological Multi-Hyphenate"))]
+    [:html
+     [:head
+      [:title title]
+      [:meta {:charset "UTF-8"}]
+      [:meta {:name "viewport" :content "width=device-width, initial-scale=1"}]
+      [:link {:rel "stylesheet" :href (str "/styles.css?" (System/currentTimeMillis))}]
+      [:link {:rel "stylesheet" :href "assets/fonts/playfair/playfair.css"}]
+      ;; [:link {:rel "stylesheet" :href "assets/fonts/sourceserif4/sourceserif4.css"}]
+      [:link {:rel "stylesheet" :href "assets/fonts/atkinson/atkinson.css"}]
+      [:link {:href avatar :rel "shortcut icon" :type "image/x-icon"}]
+      [:meta {:name "fediverse:creator" :content "@plexus@toot.cat"}]
+      ;; Open Graph / Facebook / LinkedIn / Bluesky / Mastodon
+      [:meta {:property "og:type" :content "website"}]
+      [:meta {:property "og:url" :content "https://arnebrasseur.net"}]
+      [:meta {:property "og:title" :content title}]
+      [:meta {:property "og:description" :content preview}]
+      [:meta {:property "og:image" :content avatar}]
+      [:meta {:property "og:image:width" :content "735"}]
+      [:meta {:property "og:image:height" :content "736"}]
+      [:meta {:property "og:image:alt" :content avatar-alt}]
+      [:meta {:property "og:site_name" :content site-name}]
+      [:meta {:property "og:locale" :content "en_BE"}]
+      ;; Twitter Card (also used by Bluesky and LinkedIn as a fallback)
+      [:meta {:name "twitter:card" :content "summary_large_image"}]
+      [:meta {:name "twitter:title" :content title}]
+      [:meta {:name "twitter:description" :content preview}]
+      [:meta {:name "twitter:image" :content avatar}]
+      [:meta {:name "twitter:image:alt" :content avatar-alt}]]
+     (into [:body] content)]))
+
+(defn blog-post [{:keys [title date slug]} & content]
+  (into 
    [:article
     [:header
      [:h1 title]
      [:div.byline (rfc-1123-date date) " by " [:a {:href "/"} "Arne Brasseur"] ". " [:a {:href (str site-origin "/" slug ".html")} "(permalink)"]]]
-    [:<> content]]])
+    content]))
 
 (defn hiccup-heading? [e]
   (and (vector? e) (#{:h1 :h2 :h3 :h4 :h5} (first e))))
@@ -203,12 +245,12 @@
             [:time (rfc-1123-date date)]
             [:span.title title]]])]])
 
-(defn page [{:keys [title date slug content]}]
-  [:<>
+(defn page [{:keys [title date slug]} & content]
+  (into 
    [:article
     [:header
-     [:h1 title]]
-    [:<> content]]])
+     [:h1 title]]]
+   content))
 
 (defn socials []
   [:div.socials
@@ -244,7 +286,7 @@
   [:footer
    [:section
     [:div.title
-     [:img.avatar {:alt "Arne at Heart of Clojure, holding a mic" :src "https://hello.arnebrasseur.net/uploads/avatar_hoc_hpf.png"}]
+     [:img.avatar {:alt "Arne at Heart of Clojure, holding a mic" :src avatar}]
      [:h2 [:a {:href "/"} "Arne Brasseur"]]]
     [:p
      "Arne is a Technological Multi-Hyphenate. Software developer and technical leader, public speaker, author, conference organiser, and digital creative."
@@ -271,6 +313,7 @@
    [:section
     [socials]]])
 
+
 (defn paths []
   (let [posts (read-posts)
         pages (read-pages)]
@@ -285,14 +328,14 @@
                      [(str "/" (:slug post) ".html")
                       [layout post
                        [header]
-                       [:main [blog-post post]]
+                       [:main [blog-post post (:content post)]]
                        [footer]]]))
               posts)
         (into (map (fn [{:keys [slug] :as p}]
                      [(str "/" (:slug p) ".html")
                       [layout p
                        [header]
-                       [:main [page p]]
+                       [:main [page p (:content p)]]
                        [footer]]]))
               pages))))
 

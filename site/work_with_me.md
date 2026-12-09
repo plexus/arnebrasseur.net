@@ -1,6 +1,18 @@
 ---
 title: Work With Me
 slug: work-with-me
+preview: |
+  I am passionate about delivering successful, delightful, digital products. I
+  have spent two decades working on, and thinking about, every part of the
+  software delivery process. 
+  
+  As a Leader I focus on building a winning engineering culture.  
+  
+  As an Architect and Engineer I focus on high leverage technology, keeping
+  complexity low to keep velocity up.
+  
+  As a Consultant I focus on communication and feedback channels, from customers,
+  to business leaders, to the engineering org, and back.
 ---
 
 <!-- <div style="display: flex; flex-direction: flex-row; gap: 1rem;"> -->
@@ -55,7 +67,9 @@ European business hours. I will happily come in to the office on occasion
 anywhere that's reachable by train from Brussels (London, Paris, Cologne,
 Amsterdam, Luxembourg, etc).
 
-I operate as a contractor, through my company [Magpie Solutions](https://magpie.software).
+I generally operate as a contractor, through my company [Magpie
+Solutions](https://magpie.software), but am open to long-term employment if the
+conditions are right.
 
 ## Leadership Experience
 
