@@ -244,7 +244,6 @@
     :padding-top --space-2}
    [:h2 {:margin 0}
     [:a {:text-decoration "none"}]]
-   [:p {:font-style "italic"}]
    [:.title {:display "flex"
              :flex-direction "row"
              :align-items "center"

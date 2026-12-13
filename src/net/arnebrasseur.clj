@@ -145,7 +145,7 @@
 (def avatar-alt "Arne holding a microphone at Heart of Clojure 2024")
 (def site-name "Arne Brasseur")
 
-(defn layout [{:keys [title preview]} & content]
+(defn layout [{:keys [title preview] :as p} & content]
   (let [preview (or preview (hiccup->preview-string content))
         title (str (when title (str title " — "))
                    site-name
@@ -163,7 +163,7 @@
       [:meta {:name "fediverse:creator" :content "@plexus@toot.cat"}]
       ;; Open Graph / Facebook / LinkedIn / Bluesky / Mastodon
       [:meta {:property "og:type" :content "website"}]
-      [:meta {:property "og:url" :content "https://arnebrasseur.net"}]
+      [:meta {:property "og:url" :content (str "https://arnebrasseur.net" (:url p))}]
       [:meta {:property "og:title" :content title}]
       [:meta {:property "og:description" :content preview}]
       [:meta {:property "og:image" :content avatar}]
@@ -220,7 +220,10 @@
        (map handle-language-filters)
        (map #(update % :content normalise-heading-levels))
        (sort-by :date)
-       reverse))
+       reverse
+       (map
+        (fn [p]
+          (assoc p :url (str "/" (:slug p) ".html"))))))
 
 (defn read-pages []
   (->> "site"
@@ -232,16 +235,19 @@
        (keep slurp-md-with-preamble)
        (map handle-language-filters)
        (map inline-content)
-       reverse))
+       reverse
+       (map
+        (fn [p]
+          (assoc p :url (str "/" (:slug p) ".html"))))))
 
 (defn index [posts]
   [:<>
    (parse-markdown (slurp "site/index.md"))
    [:h2 "Blog Archive"]
    [:ul.post-index
-    (for [{:keys [title draft slug date]} posts
+    (for [{:keys [title draft slug date url]} posts
           :when (not draft)]
-      [:li [:a {:href (str "/" slug ".html")}
+      [:li [:a {:href url}
             [:time (rfc-1123-date date)]
             [:span.title title]]])]])
 
@@ -289,11 +295,12 @@
      [:img.avatar {:alt "Arne at Heart of Clojure, holding a mic" :src avatar}]
      [:h2 [:a {:href "/"} "Arne Brasseur"]]]
     [:p
-     "Arne is a Technological Multi-Hyphenate. Software developer and technical leader, public speaker, author, conference organiser, and digital creative."
-     " "
-     "You can connect with him " [:a {:href "https://toot.cat/@plexus"} "on the fediverse"]
-     ", on " [:a {:href "https://bsky.app/profile/plexus.eurosky.social"} "Bluesky"]
-     ", or on " [:a {:href "https://www.linkedin.com/in/arnebrasseur/"} "LinkedIn"] "."]]
+     [:em 
+      "Arne is a Technological Multi-Hyphenate. Software developer and technical leader, public speaker, author, conference organiser, and digital creative."
+      " "
+      "You can connect with him " [:a {:href "https://toot.cat/@plexus"} "on the fediverse"]
+      ", on " [:a {:href "https://bsky.app/profile/plexus.eurosky.social"} "Bluesky"]
+      ", or on " [:a {:href "https://www.linkedin.com/in/arnebrasseur/"} "LinkedIn"] "."]]]
    [:section
     [:h2 "About me"]
     [:nav
@@ -311,6 +318,9 @@
      [:a {:href "/coderdojo_html_css.html"} "CoderDojo HTML en CSS"]
      [:a {:href "/calendar.html"} "My Calendar System"]]]
    [:section
+    [:h2 "Credits"]
+    [:p "The typeface used on this site is " [:a {:href "https://www.brailleinstitute.org/freefont/"} "Atkinson Hyperlegible"] " by the Braille Institute of America."]]
+   [:section
     [socials]]])
 
 
@@ -324,15 +334,15 @@
          "/styles.css" {:status 200
                         :headers {"content-type" "text/css"}
                         :body (o/defined-styles {:compress? false})}}
-        (into (map (fn [{:keys [slug] :as post}]
-                     [(str "/" (:slug post) ".html")
+        (into (map (fn [{:keys [slug url] :as post}]
+                     [url
                       [layout post
                        [header]
                        [:main [blog-post post (:content post)]]
                        [footer]]]))
               posts)
-        (into (map (fn [{:keys [slug] :as p}]
-                     [(str "/" (:slug p) ".html")
+        (into (map (fn [{:keys [slug url] :as p}]
+                     [url
                       [layout p
                        [header]
                        [:main [page p (:content p)]]
@@ -384,3 +394,5 @@
     (hiccup/render     (layout p   (page p))))
 
   )
+
+(read-pages)

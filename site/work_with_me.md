@@ -88,6 +88,11 @@ were getting. They saw we ran a tight ship at Gaiwan, and asked me to apply
 those same recipes in their organisation. This lead me to transition into a Head
 of Engineering role at the client.
 
+Gaiwan turned a profit every year it operated, but changing market conditions
+from 2023 onwards forced us to scale down, as customer acquisition became
+increasingly difficult. In 2026 we decided with the remaining people to close
+shop and go separate ways.
+
 _What this experience could mean for you:_
 
 - **Creating a Winning Engineering Culture** — We know what makes teams actually
