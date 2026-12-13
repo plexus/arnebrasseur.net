@@ -135,9 +135,7 @@
                 (sequential? o)
                 (str/join " " (filter string? (map walk o)))
                 :else
-                (do
-                  (prn o)
-                  "")))
+                ""))
             o))]
     (subs s 0 (min (count s) 800))))
 
