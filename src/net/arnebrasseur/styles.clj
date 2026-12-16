@@ -182,6 +182,8 @@
    {:border-radius    "0.2rem"
     :box-shadow       "rgba(0, 0, 0, 0.16) 0px 1px 4px"}]
 
+  [:img {:max-width "100%"}]
+
   [:.invisible-whitespace
    {:display "inline-block"
     :width   0}]
@@ -220,10 +222,14 @@
      :flex-direction "column"
      :align-items "flex-end"
      :gap --space-0}]
-
    
    [:a {:color --foreground-color
         :text-decoration "underline"}]]
+
+  [:article>header
+   {:margin-top --space-4
+    :margin-bottom --space-2}
+   [:h1 {:margin 0}]]
 
   [:.post-index
    {:display "flex"

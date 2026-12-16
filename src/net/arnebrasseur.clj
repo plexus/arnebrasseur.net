@@ -39,10 +39,11 @@
     (into [:<>] (map xml->hiccup node))
 
     (map? node)
-    (into (cond-> [(:tag node)]
-            (:attrs node)
-            (conj (:attrs node)))
-          (map xml->hiccup (:content node)))))
+    (when-not (= :comment (:type node))
+      (into (cond-> [(:tag node)]
+              (:attrs node)
+              (conj (:attrs node)))
+            (map xml->hiccup (:content node))))))
 
 (defn parse-markdown [contents]
   (-> contents
@@ -54,18 +55,22 @@
       :content
       xml->hiccup))
 
-(defn slurp-md-with-preamble [file]
+(defn slurp-md-with-preamble [file root]
   (let [text     (slurp file)
         preamble (re-find #"^---\n[\s\S]*?\n---\n" text)]
     (if-not preamble
       (println "WARN: no valid preamble in" (str file))
-      (let [parsed (yaml/parse-string (str/replace preamble "---\n" ""))]
+      (let [parsed (yaml/parse-string (str/replace preamble "---\n" ""))
+            md     (subs text (count preamble))
+            file   (str file)]
         (update
          (merge
-          {:md      (subs text (count preamble))
-           :content (parse-markdown (subs text (count preamble)))
+          {:md      md
+           :content (parse-markdown md)
            :slug    (or (:slug parsed)
-                        (str/replace (.getName (io/file file)) #".md$" ""))}
+                        (-> file
+                            (subs (inc (count root)) (count file))
+                            (str/replace #".md$" "")))}
           parsed)
          :date
          (fn [d]
@@ -214,7 +219,7 @@
        io/file
        file-seq
        (filter #(.isFile (io/file %)))
-       (keep slurp-md-with-preamble)
+       (keep #(slurp-md-with-preamble % "site/posts"))
        (map handle-language-filters)
        (map #(update % :content normalise-heading-levels))
        (sort-by :date)
@@ -223,20 +228,40 @@
         (fn [p]
           (assoc p :url (str "/" (:slug p) ".html"))))))
 
+(defn list-files-recursive [dir]
+  (mapcat
+   (fn [f]
+     (if (.isFile (io/file f))
+       [f]
+       (list-files-recursive f)))
+   (.listFiles (io/file dir))))
+
 (defn read-pages []
-  (->> "site"
-       io/file
-       .listFiles
-       (filter #(.isFile (io/file %)))
+  (->> (list-files-recursive "site")
+       (remove #(.startsWith (str %) "site/posts/"))
        (filter #(.endsWith (str %) ".md"))
        (remove #(= "index.md" (.getName %)))
-       (keep slurp-md-with-preamble)
+       (keep #(slurp-md-with-preamble % "site"))
        (map handle-language-filters)
        (map inline-content)
        reverse
        (map
         (fn [p]
           (assoc p :url (str "/" (:slug p) ".html"))))))
+
+(defn add-parent-nav [pages]
+  (for [{:keys [url] :as page} pages]
+    (assoc page :parents 
+           (keep (fn [u]
+                   (let [u (str u ".html")]
+                     (some #(when (= u (:url %))
+                              (dissoc % :md :content))
+                           pages)))
+                 (reductions str 
+                             (butlast
+                              (str/split url #"(?=/)")))))))
+
+(def left-guillemet "«")
 
 (defn index [posts]
   [:<>
@@ -249,10 +274,14 @@
             [:time (rfc-1123-date date)]
             [:span.title title]]])]])
 
-(defn page [{:keys [title date slug]} & content]
+(defn page [{:keys [title date slug parents]} & content]
   (into 
    [:article
     [:header
+     (when (seq parents)
+       [:nav
+        (for [{:keys [title url]} parents]
+          [:<> left-guillemet " " [:a {:href url} title]])])
      [:h1 title]]]
    content))
 
@@ -266,8 +295,7 @@
      [:path {:d "M123.121 33.6637C188.241 82.5526 258.281 181.681 284 234.873C309.719 181.681 379.759 82.5526 444.879 33.6637C491.866 -1.61183 568 -28.9064 568 57.9464C568 75.2916 558.055 203.659 552.222 224.501C531.947 296.954 458.067 315.434 392.347 304.249C507.222 323.8 536.444 388.56 473.333 453.32C353.473 576.312 301.061 422.461 287.631 383.039C285.169 375.812 284.017 372.431 284 375.306C283.983 372.431 282.831 375.812 280.369 383.039C266.939 422.461 214.527 576.312 94.6667 453.32C31.5556 388.56 60.7778 323.8 175.653 304.249C109.933 315.434 36.0535 296.954 15.7778 224.501C9.94525 203.659 0 75.2916 0 57.9464C0 -28.9064 76.1345 -1.61183 123.121 33.6637Z"}]]]
    [:a {:aria-label "Arne on LinkedIn" :href "https://www.linkedin.com/in/arnebrasseur/" :rel "me" :title "LinkedIn"}
     [:svg {:xmlns "http://www.w3.org/2000/svg" :viewBox "0 0 34 34" :role "img" :aria-hidden "true"}
-     [:path {:fill "#0a66c2" :d "M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z" :display "var(--svgDisplayLight)"}] [:path {:fill "#fff" :d "M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z" :display "var(--svgDisplayDark)"}]]]
-   ])
+     [:path {:fill "#0a66c2" :d "M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z" :display "var(--svgDisplayLight)"}] [:path {:fill "#fff" :d "M34 2.5v29a2.5 2.5 0 0 1-2.5 2.5h-29A2.5 2.5 0 0 1 0 31.5v-29A2.5 2.5 0 0 1 2.5 0h29A2.5 2.5 0 0 1 34 2.5M10 13H5v16h5zm.45-5.5a2.88 2.88 0 0 0-2.86-2.9H7.5a2.9 2.9 0 0 0 0 5.8 2.88 2.88 0 0 0 2.95-2.81zM29 19.28c0-4.81-3.06-6.68-6.1-6.68a5.7 5.7 0 0 0-5.06 2.58h-.14V13H13v16h5v-8.51a3.32 3.32 0 0 1 3-3.58h.19c1.59 0 2.77 1 2.77 3.52V29h5z" :display "var(--svgDisplayDark)"}]]]])
 
 (defn header []
   [:header
@@ -305,6 +333,7 @@
      [:a {:href "/about.html"} "About"]
      [:a {:href "/work-with-me.html"} "Work With Me"]
      [:a {:href "/speaking.html"} "Speaking"]
+     [:a {:href "/projects.html"} "Projects"]
      [:a {:href "/support.html"} "Support My Work"]
      [:a {:href "/contact.html"} "Contact"]
      [:a {:href "/newsletter.html"} "Newsletter"]]    ]
@@ -321,10 +350,9 @@
    [:section
     [socials]]])
 
-
 (defn paths []
   (let [posts (read-posts)
-        pages (read-pages)]
+        pages (add-parent-nav (read-pages))]
     (-> {"/index.html" [layout {}
                         [header]
                         [:main [index posts]]
@@ -355,8 +383,10 @@
 
 (defn render []
   (io/make-parents "out/index.html")
-  (doseq [[path res] (paths)]
-    (spit (str "out" path ) (:body (response res)))))
+  (doseq [[path res] (paths)
+          :let [out (str "out" path)]]
+    (io/make-parents out)
+    (spit out (:body (response res)))))
 
 (defn handler [opts]
   (let [dirs (map #(#'bb-server/file-router % nil)
@@ -388,9 +418,4 @@
 (comment
   (run-server {})
 
-  (let [p (inline-content (slurp-md-with-preamble "/home/arne/repos/arnebrasseur.net/site/coderdojo_pingpong.md"))]
-    (hiccup/render     (layout p   (page p))))
-
   )
-
-(read-pages)
