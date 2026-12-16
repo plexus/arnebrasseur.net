@@ -32,6 +32,10 @@ Filebak is especially light on the frontend, its only JavaScript dependency is
 on older devices or limited browsers. I regularly use it to transfer ebooks to
 my ancient e-reader.
 
+The name is a bit of wordplay. "Bak" in dutch means crate, and "vuilbak" (sounds
+like "filebak") means trash bin, so it's a crate for your files, but it also
+regularly gets emptied.
+
 ## Links
 
 * [Source repository](https://codeberg.org/lambdaisland/filebak)
