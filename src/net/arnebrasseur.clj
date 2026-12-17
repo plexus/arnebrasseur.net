@@ -127,7 +127,7 @@
        o))
    hiccup))
 
-(defn hiccup->preview-string [o]
+(defn hiccup->preview-string [o limit]
   (let [s (str/trim
            ((fn walk [o]
               (cond
@@ -142,14 +142,14 @@
                 :else
                 ""))
             o))]
-    (subs s 0 (min (count s) 800))))
+    (subs s 0 (min (count s) limit))))
 
 (def avatar "https://hello.arnebrasseur.net/uploads/avatar_hoc_hpf.png")
 (def avatar-alt "Arne holding a microphone at Heart of Clojure 2024")
 (def site-name "Arne Brasseur")
 
 (defn layout [{:keys [title preview] :as p} & content]
-  (let [preview (or preview (hiccup->preview-string content))
+  (let [preview (or preview (hiccup->preview-string content 160))
         title (str (when title (str title " — "))
                    site-name
                    (when-not title " — Technological Multi-Hyphenate"))]
