@@ -3,6 +3,8 @@ date: 2026-12-18
 title: My 2026 In Open Source 
 ---
 
+_Update 2026-12-19: Added Corgi Emacs section_
+
 After a decade and a half I still find great joy in creating and maintaining
 open source software. Away from everyday commercial logic, I can focus on pure
 technical excellency. Let the ideas and the projects speak for themselves.
@@ -214,6 +216,41 @@ parser](https://github.com/clojure-emacs/parseclj) for Emacs Lisp. It took a few
 years for people to really discover it, but eventually we saw some cool use
 cases. I think dbus-client might be similar, I'm curious to see what people do
 with it. Especially the babashka scriptability is I think a killer feature.
+
+### Corgi Emacs
+
+[Corgi](https://github.com/corgi-emacs/corgi) is a set of Emacs packages that
+together make up a complete Emacs config. You can pull in the whole set, or
+mix-and-match. It's Spacemacs-like in feel (so Evil-based, vim-style). It's
+tries to be lightweight and modern, generally preferring built-in functionality
+over third party packages, it has a unique keybinding customisation layer, and
+it has great support for Clojure and other LISPs.
+
+I created Corgi in 2020 after growing frustrated with Spacemacs, and it's been
+my daily driver ever since. It has a small but dedicated user base. The first
+few years I would typically hack on Corgi during the end of year break, but it
+had been a while. In September I started giving Corgi it's first major update in
+a while.
+
+The biggest change is that you now get a choice between which completion UI to
+use. Corgi was still using an Ivy-based stack, based on Ivy and Counsel. There
+are better alternatives now, so instead we provide `corgi-completion-ui-native`,
+which uses built-ins available in modern Emacs 29/30+ (`fido-vertical-mode`,
+`completion-preview-mode`, `project.el`), and `corgi-completion-ui-vertico`,
+using Vertico/Consult/Corfu/Orderless/Marginalia/Embark/Cape, which are
+considered the best-in-class third party alternatives.
+
+`corgi-evil-colorize-modeline` has been extracted to a separate package and
+fixed, this changes the color of the entire modeline based on your Evil editing
+mode.
+
+I added `corgi-web` as a new meta-package, which pulls in modes and setup for
+people working with web technologies. Treesitter-based mode for JS, Markdown,
+and YAML, web-mode, rainbow-mode for CSS colors, and a bunch of file extension
+associations which aren't set up by default (like `.tsx` or `.mjs`).
+
+At this point I think Corgi is in good shape again, and my future efforts will
+be more focused on documentation and advocacy.
 
 ### Leftovers and Loose Ends
 
